@@ -8,7 +8,7 @@
   <title>My Cozy Sticker Room — Calm Isometric Decorating Spaces</title>
   <meta
     name="description"
-    content="Decorate five cozy 3D isometric miniature rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
+    content="Decorate six cozy 3D isometric miniature rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
   />
 
   <!-- Open Graph / Social Link Preview -->
@@ -19,16 +19,16 @@
     property="og:description"
     content="Quiet miniature rooms to decorate at your own pace. Free, zero-login browser play."
   />
-  <meta property="og:image" content="https://utalam.github.io/sticker-room05.png" />
+  <meta property="og:image" content="https://utalam.github.io/sticker-room06.png" />
 
   <!-- Twitter / X Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="My Cozy Sticker Room" />
   <meta
     name="twitter:description"
-    content="Five cozy 3D isometric rooms to decorate right in your browser."
+    content="Six cozy 3D isometric rooms to decorate right in your browser."
   />
-  <meta name="twitter:image" content="https://utalam.github.io/sticker-room05.png" />
+  <meta name="twitter:image" content="https://utalam.github.io/sticker-room06.png" />
 
   <!-- Tiny Inline Amber Favicon (prevents /favicon.ico 404s) -->
   <link
@@ -45,8 +45,6 @@
     rel="stylesheet"
   />
 
-  <!-- Optional: paste your existing GoatCounter <script> from sticker-room05.html here -->
-
   <!-- Structured Data for Search Engines -->
   <script type="application/ld+json">
     {
@@ -54,7 +52,7 @@
       "@type": "CollectionPage",
       "name": "My Cozy Sticker Room",
       "url": "https://utalam.github.io/",
-      "description": "A collection of five browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
+      "description": "A collection of six browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
     }
   </script>
 
@@ -237,7 +235,7 @@
       gap: 20px;
     }
 
-    /* --- Featured Spotlight Card --- */
+    /* --- Tier 1: Primary Featured Spotlight Card --- */
     .spotlight-card {
       position: relative;
       display: grid;
@@ -284,6 +282,7 @@
     }
 
     .spotlight-card:focus-visible,
+    .secondary-card:focus-visible,
     .bento-card:focus-visible {
       outline: 2px solid var(--amber-bright);
       outline-offset: 3px;
@@ -369,6 +368,7 @@
     }
 
     .spotlight-card:hover .btn-amber,
+    .secondary-card:hover .btn-amber,
     .bento-card:hover .btn-amber {
       filter: brightness(1.06);
       box-shadow:
@@ -412,7 +412,7 @@
 
     .spotlight-img {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       aspect-ratio: 1 / 1;
       object-fit: contain;
       filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.56));
@@ -421,7 +421,123 @@
       will-change: transform;
     }
 
-    /* --- 2x2 Bento Grid (auto-expands cleanly for Room 06+) --- */
+    /* --- Tier 2: Secondary Alternating Flagship Banner --- */
+    .secondary-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 32px;
+      padding: 28px 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      overflow: hidden;
+      transition:
+        transform 0.26s ease,
+        background-color 0.26s ease,
+        border-color 0.26s ease,
+        box-shadow 0.26s ease;
+    }
+
+    .secondary-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        380px circle at 24% 50%,
+        rgba(245, 166, 35, 0.1),
+        transparent 68%
+      );
+      pointer-events: none;
+      opacity: 0.75;
+      transition: opacity 0.25s ease;
+    }
+
+    .secondary-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-amber);
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.48),
+        0 0 30px rgba(245, 166, 35, 0.1),
+        inset 0 1px 0 rgba(255, 224, 163, 0.1);
+    }
+
+    .secondary-card:hover::before {
+      opacity: 1;
+    }
+
+    .secondary-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .secondary-img {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.52));
+      transition: transform 0.28s ease;
+    }
+
+    .secondary-card:hover .secondary-img {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .secondary-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .secondary-copy .room-tag {
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+    }
+
+    .secondary-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.03;
+      color: var(--text-primary);
+    }
+
+    .secondary-desc {
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 42ch;
+    }
+
+    /* --- Grid Group Label --- */
+    .grid-group-label {
+      margin: 12px 0 -4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.9;
+    }
+
+    /* --- Tier 3: 2x2 Bento Grid (auto-expands cleanly for future rooms) --- */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -729,6 +845,11 @@
         padding: 32px;
       }
 
+      .secondary-card {
+        padding: 24px 32px;
+        gap: 24px;
+      }
+
       .bento-card {
         grid-template-columns: minmax(0, 1fr) 136px;
         padding: 20px 18px 20px 22px;
@@ -790,6 +911,24 @@
         width: 100%;
       }
 
+      .secondary-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 22px 20px 24px;
+      }
+
+      .secondary-img {
+        max-width: 240px;
+      }
+
+      .secondary-copy .btn-amber {
+        width: 100%;
+      }
+
+      .grid-group-label {
+        margin-top: 8px;
+      }
+
       .bento-grid {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -849,6 +988,8 @@
 
       .spotlight-card,
       .spotlight-img,
+      .secondary-card,
+      .secondary-img,
       .bento-card,
       .bento-img,
       .btn-amber,
@@ -887,9 +1028,11 @@
   </header>
 
   <main id="top" class="container">
-    <!-- Featured Spotlight + Bento Room Gallery (populated from ROOMS array below) -->
+    <!-- Hero + Alternating Secondary Spotlight + Classic 2x2 Grid -->
     <section id="rooms" class="rooms-section" aria-label="Sticker Rooms">
       <div id="spotlightMount"></div>
+      <div id="secondaryMount"></div>
+      <div id="classicLabel" class="grid-group-label" hidden>Classic Rooms</div>
       <div id="bentoMount" class="bento-grid"></div>
     </section>
 
@@ -952,7 +1095,7 @@
     <div class="container footer-inner">
       <span>© 2026 My Cozy Sticker Room · Made for quiet breaks and tactile creativity</span>
       <span class="footer-meta">
-        <span id="roomCountLabel">5 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
+        <span id="roomCountLabel">6 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
       </span>
     </div>
   </footer>
@@ -962,7 +1105,7 @@
        SITE CONFIG — Edit imageFolder or add optional links anytime
        ============================================================== */
     const SITE_CONFIG = {
-      // Leave "" if sticker-room01.png..05.png sit next to index.html.
+      // Leave "" if sticker-room01.png..06.png sit next to index.html.
       // Or set "images/" if you put all PNGs inside an images folder.
       imageFolder: "",
 
@@ -978,20 +1121,32 @@
     };
 
     /* ==============================================================
-       ROOMS ARRAY — To add Room 06+, paste one new object below!
-       Set `featured: true` on whichever room you want in the top banner.
+       ROOMS ARRAY — Set:
+       - `featured: true` for the top gold Hero card
+       - `secondary: true` for the alternating flagship banner below it
+       - Leave both unset for the Classic Rooms 2x2 Bento Grid
        ============================================================== */
     const ROOMS = [
       {
-        id: "05",
+        id: "06",
         badge: "NEW",
+        tag: "ROOM 06 · KEEPSAKE · 30 ASSETS",
+        title: "Mini Japan Keepsake",
+        description: "A sprawling walnut keepsake diorama uniting Himeji Castle, Kinkaku-ji, Tokyo Tower, and a speeding Shinkansen.",
+        subtitle: "Iconic landmarks, Shinkansen & sakura life",
+        image: "sticker-room06.png",
+        url: "https://utalam.github.io/sticker-room06/sticker-room06.html",
+        featured: true
+      },
+      {
+        id: "05",
         tag: "ROOM 05 · COLLECTOR · 32 ASSETS",
         title: "Private Collector’s Loft Garage",
         description: "Our largest diorama with classic cars, a vintage scooter, and a brick loft lounge.",
         subtitle: "Classic cars, scooter & brick loft lounge",
         image: "sticker-room05.png",
         url: "https://utalam.github.io/sticker-room05/sticker-room05.html",
-        featured: true
+        secondary: true
       },
       {
         id: "01",
@@ -1029,20 +1184,6 @@
         image: "sticker-room04.png",
         url: "https://utalam.github.io/sticker-room04/sticker-room04.html"
       }
-
-      /* Example for adding a future room:
-      ,{
-        id: "06",
-        badge: "NEW",
-        tag: "ROOM 06 · FRESH",
-        title: "Fruit Shop",
-        description: "A sunlit wooden market stall stocked with crates of fresh seasonal fruit.",
-        subtitle: "Market crates & seasonal fruit",
-        image: "sticker-room06.png",
-        url: "https://utalam.github.io/sticker-room06/sticker-room06.html",
-        featured: false
-      }
-      */
     ];
 
     /* ==============================================================
@@ -1069,18 +1210,23 @@
 
     function renderRooms() {
       const spotlightMount = document.getElementById("spotlightMount");
+      const secondaryMount = document.getElementById("secondaryMount");
+      const classicLabel = document.getElementById("classicLabel");
       const bentoMount = document.getElementById("bentoMount");
       const countLabel = document.getElementById("roomCountLabel");
 
       const featuredRoom = ROOMS.find((r) => r.featured) || ROOMS[0];
-      const gridRooms = ROOMS.filter((r) => r !== featuredRoom);
+      const secondaryRoom = ROOMS.find((r) => r.secondary && r !== featuredRoom) || null;
+      const gridRooms = ROOMS.filter((r) => r !== featuredRoom && r !== secondaryRoom);
 
+      // Tier 1: Primary Hero
       spotlightMount.innerHTML = `
         <a
           class="spotlight-card"
           id="spotlightCard"
           href="${escapeHtml(featuredRoom.url)}"
           target="_blank"
+          rel="noopener noreferrer"
           aria-label="Play ${escapeHtml(featuredRoom.title)}"
         >
           <div class="spotlight-copy">
@@ -1106,6 +1252,44 @@
         </a>
       `;
 
+      // Tier 2: Secondary Alternating Flagship Banner (Image Left / Text Right)
+      if (secondaryRoom) {
+        secondaryMount.innerHTML = `
+          <a
+            class="secondary-card"
+            href="${escapeHtml(secondaryRoom.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Play ${escapeHtml(secondaryRoom.title)}"
+          >
+            <div class="secondary-visual">
+              <img
+                class="secondary-img"
+                src="${escapeHtml(roomImageSrc(secondaryRoom.image))}"
+                alt="${escapeHtml(secondaryRoom.title)} 3D isometric diorama"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="secondary-copy">
+              <span class="room-tag">${escapeHtml(secondaryRoom.tag)}</span>
+              <h2 class="secondary-title">${escapeHtml(secondaryRoom.title)}</h2>
+              <p class="secondary-desc">${escapeHtml(secondaryRoom.description)}</p>
+              <span class="btn-amber btn-amber--compact">
+                ${PLAY_ICON}
+                <span>Play</span>
+              </span>
+            </div>
+          </a>
+        `;
+      } else {
+        secondaryMount.innerHTML = "";
+      }
+
+      // Section label above Classic 2x2 Grid
+      classicLabel.hidden = gridRooms.length === 0;
+
+      // Tier 3: Classic 2x2 Grid
       const isOddCount = gridRooms.length % 2 === 1;
 
       bentoMount.innerHTML = gridRooms
@@ -1116,6 +1300,7 @@
               class="bento-card${isWide ? " bento-card--wide" : ""}"
               href="${escapeHtml(room.url)}"
               target="_blank"
+              rel="noopener noreferrer"
               aria-label="Play ${escapeHtml(room.title)}"
             >
               <div class="bento-copy">
@@ -1263,7 +1448,6 @@
     initSpotlightTilt();
   </script>
 
-<script data-goatcounter="https://cozyprojects.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
-
+  <script data-goatcounter="https://cozyprojects.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

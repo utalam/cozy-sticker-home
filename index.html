@@ -8,7 +8,7 @@
   <title>My Cozy Sticker Room — Calm Isometric Decorating Spaces</title>
   <meta
     name="description"
-    content="Decorate six cozy 3D isometric miniature rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
+    content="Decorate seven cozy 3D isometric miniature rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
   />
 
   <!-- Open Graph / Social Link Preview -->
@@ -19,16 +19,16 @@
     property="og:description"
     content="Quiet miniature rooms to decorate at your own pace. Free, zero-login browser play."
   />
-  <meta property="og:image" content="https://utalam.github.io/sticker-room06.png" />
+  <meta property="og:image" content="https://utalam.github.io/sticker-room07.png" />
 
   <!-- Twitter / X Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="My Cozy Sticker Room" />
   <meta
     name="twitter:description"
-    content="Six cozy 3D isometric rooms to decorate right in your browser."
+    content="Seven cozy 3D isometric rooms to decorate right in your browser."
   />
-  <meta name="twitter:image" content="https://utalam.github.io/sticker-room06.png" />
+  <meta name="twitter:image" content="https://utalam.github.io/sticker-room07.png" />
 
   <!-- Tiny Inline Amber Favicon (prevents /favicon.ico 404s) -->
   <link
@@ -52,7 +52,7 @@
       "@type": "CollectionPage",
       "name": "My Cozy Sticker Room",
       "url": "https://utalam.github.io/",
-      "description": "A collection of six browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
+      "description": "A collection of seven browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
     }
   </script>
 
@@ -282,7 +282,7 @@
     }
 
     .spotlight-card:focus-visible,
-    .secondary-card:focus-visible,
+    .flagship-card:focus-visible,
     .bento-card:focus-visible {
       outline: 2px solid var(--amber-bright);
       outline-offset: 3px;
@@ -326,20 +326,20 @@
     .spotlight-title {
       margin: 0 0 14px;
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5.2vw, 4.15rem);
+      font-size: clamp(2.55rem, 4.9vw, 3.95rem);
       font-weight: 700;
       line-height: 0.98;
       letter-spacing: 0.005em;
       color: var(--text-primary);
       text-wrap: balance;
-      max-width: 12ch;
+      max-width: 15ch;
     }
 
     .spotlight-desc {
       margin: 0 0 28px;
       font-size: 1rem;
       color: var(--text-secondary);
-      max-width: 38ch;
+      max-width: 40ch;
     }
 
     .btn-amber {
@@ -368,7 +368,7 @@
     }
 
     .spotlight-card:hover .btn-amber,
-    .secondary-card:hover .btn-amber,
+    .flagship-card:hover .btn-amber,
     .bento-card:hover .btn-amber {
       filter: brightness(1.06);
       box-shadow:
@@ -410,119 +410,16 @@
       pointer-events: none;
     }
 
+    /* Portrait-friendly hero image sizing */
     .spotlight-img {
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 1 / 1;
+      width: auto;
+      max-width: 100%;
+      max-height: 455px;
       object-fit: contain;
       filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.56));
       transform: translate3d(0, 0, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
       transition: transform 0.22s ease-out;
       will-change: transform;
-    }
-
-    /* --- Tier 2: Secondary Alternating Flagship Banner --- */
-    .secondary-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      align-items: center;
-      gap: 32px;
-      padding: 28px 44px;
-      border-radius: var(--radius-md);
-      background: var(--bg-card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border-subtle);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.045);
-      overflow: hidden;
-      transition:
-        transform 0.26s ease,
-        background-color 0.26s ease,
-        border-color 0.26s ease,
-        box-shadow 0.26s ease;
-    }
-
-    .secondary-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        380px circle at 24% 50%,
-        rgba(245, 166, 35, 0.1),
-        transparent 68%
-      );
-      pointer-events: none;
-      opacity: 0.75;
-      transition: opacity 0.25s ease;
-    }
-
-    .secondary-card:hover {
-      transform: translateY(-2px);
-      background: var(--bg-card-hover);
-      border-color: var(--border-amber);
-      box-shadow:
-        0 24px 52px rgba(0, 0, 0, 0.48),
-        0 0 30px rgba(245, 166, 35, 0.1),
-        inset 0 1px 0 rgba(255, 224, 163, 0.1);
-    }
-
-    .secondary-card:hover::before {
-      opacity: 1;
-    }
-
-    .secondary-visual {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-    }
-
-    .secondary-img {
-      width: 100%;
-      max-width: 300px;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.52));
-      transition: transform 0.28s ease;
-    }
-
-    .secondary-card:hover .secondary-img {
-      transform: translateY(-4px) scale(1.03);
-    }
-
-    .secondary-copy {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 0;
-    }
-
-    .secondary-copy .room-tag {
-      font-size: 0.75rem;
-      margin-bottom: 8px;
-    }
-
-    .secondary-title {
-      margin: 0 0 10px;
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.4vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.03;
-      color: var(--text-primary);
-    }
-
-    .secondary-desc {
-      margin: 0 0 22px;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      max-width: 42ch;
     }
 
     /* --- Grid Group Label --- */
@@ -537,7 +434,121 @@
       opacity: 0.9;
     }
 
-    /* --- Tier 3: 2x2 Bento Grid (auto-expands cleanly for future rooms) --- */
+    /* --- Tier 2: 2-Column Flagship Collector Row --- */
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .flagship-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 30px 30px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-amber-soft);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 224, 163, 0.06);
+      overflow: hidden;
+      transition:
+        transform 0.26s ease,
+        background-color 0.26s ease,
+        border-color 0.26s ease,
+        box-shadow 0.26s ease;
+    }
+
+    .flagship-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at 50% 24%,
+        rgba(245, 166, 35, 0.12),
+        transparent 68%
+      );
+      pointer-events: none;
+      opacity: 0.75;
+      transition: opacity 0.25s ease;
+    }
+
+    .flagship-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-amber);
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.48),
+        0 0 30px rgba(245, 166, 35, 0.11),
+        inset 0 1px 0 rgba(255, 224, 163, 0.12);
+    }
+
+    .flagship-card:hover::before {
+      opacity: 1;
+    }
+
+    .flagship-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 230px;
+    }
+
+    .flagship-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.52));
+      transition: transform 0.28s ease;
+    }
+
+    .flagship-card:hover .flagship-img {
+      transform: translateY(-4px) scale(1.035);
+    }
+
+    .flagship-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .flagship-copy .room-tag {
+      font-size: 0.74rem;
+      margin-bottom: 6px;
+    }
+
+    .flagship-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--text-primary);
+    }
+
+    .flagship-desc {
+      margin: 0 0 20px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .flagship-copy .btn-amber {
+      margin-top: auto;
+    }
+
+    /* --- Tier 3: 2x2 Classic Bento Grid --- */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -845,9 +856,12 @@
         padding: 32px;
       }
 
-      .secondary-card {
-        padding: 24px 32px;
-        gap: 24px;
+      .flagship-card {
+        padding: 24px;
+      }
+
+      .flagship-visual {
+        height: 200px;
       }
 
       .bento-card {
@@ -894,12 +908,12 @@
       }
 
       .spotlight-img {
-        max-width: 280px;
+        max-height: 320px;
       }
 
       .spotlight-title {
         max-width: none;
-        font-size: clamp(2.35rem, 10vw, 3.1rem);
+        font-size: clamp(2.25rem, 9.5vw, 3rem);
       }
 
       .spotlight-desc {
@@ -911,22 +925,26 @@
         width: 100%;
       }
 
-      .secondary-card {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 22px 20px 24px;
-      }
-
-      .secondary-img {
-        max-width: 240px;
-      }
-
-      .secondary-copy .btn-amber {
-        width: 100%;
-      }
-
       .grid-group-label {
         margin-top: 8px;
+      }
+
+      .flagship-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .flagship-card {
+        padding: 22px 20px 24px;
+        gap: 16px;
+      }
+
+      .flagship-visual {
+        height: 195px;
+      }
+
+      .flagship-copy .btn-amber {
+        width: 100%;
       }
 
       .bento-grid {
@@ -988,8 +1006,8 @@
 
       .spotlight-card,
       .spotlight-img,
-      .secondary-card,
-      .secondary-img,
+      .flagship-card,
+      .flagship-img,
       .bento-card,
       .bento-img,
       .btn-amber,
@@ -1028,10 +1046,11 @@
   </header>
 
   <main id="top" class="container">
-    <!-- Hero + Alternating Secondary Spotlight + Classic 2x2 Grid -->
+    <!-- Hero + 2-Column Collector Dioramas Row + Classic 2x2 Grid -->
     <section id="rooms" class="rooms-section" aria-label="Sticker Rooms">
       <div id="spotlightMount"></div>
-      <div id="secondaryMount"></div>
+      <div id="flagshipLabel" class="grid-group-label" hidden>Collector Dioramas</div>
+      <div id="flagshipMount" class="flagship-grid"></div>
       <div id="classicLabel" class="grid-group-label" hidden>Classic Rooms</div>
       <div id="bentoMount" class="bento-grid"></div>
     </section>
@@ -1095,7 +1114,7 @@
     <div class="container footer-inner">
       <span>© 2026 My Cozy Sticker Room · Made for quiet breaks and tactile creativity</span>
       <span class="footer-meta">
-        <span id="roomCountLabel">6 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
+        <span id="roomCountLabel">7 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
       </span>
     </div>
   </footer>
@@ -1105,7 +1124,7 @@
        SITE CONFIG — Edit imageFolder or add optional links anytime
        ============================================================== */
     const SITE_CONFIG = {
-      // Leave "" if sticker-room01.png..06.png sit next to index.html.
+      // Leave "" if sticker-room01.png..07.png sit next to index.html.
       // Or set "images/" if you put all PNGs inside an images folder.
       imageFolder: "",
 
@@ -1123,30 +1142,40 @@
     /* ==============================================================
        ROOMS ARRAY — Set:
        - `featured: true` for the top gold Hero card
-       - `secondary: true` for the alternating flagship banner below it
+       - `flagship: true` for the 2-column Collector Dioramas row
        - Leave both unset for the Classic Rooms 2x2 Bento Grid
        ============================================================== */
     const ROOMS = [
       {
-        id: "06",
+        id: "07",
         badge: "NEW",
+        tag: "ROOM 07 · ASSEMBLY · 26 ASSETS",
+        title: "Starship & Super Heavy Assembly",
+        description: "Stack a 5-piece cutaway Starship, arrange cryogenic shelf exhibits, and organize the miniature parts tray at your own pace.",
+        subtitle: "Cutaway rocket stack, shelf exhibits & spare parts tray",
+        image: "sticker-room07.png",
+        url: "https://utalam.github.io/sticker-room07/sticker-room07.html",
+        featured: true
+      },
+      {
+        id: "06",
         tag: "ROOM 06 · KEEPSAKE · 30 ASSETS",
         title: "Mini Japan Keepsake",
         description: "A sprawling walnut keepsake diorama uniting Himeji Castle, Kinkaku-ji, Tokyo Tower, and a speeding Shinkansen.",
         subtitle: "Iconic landmarks, Shinkansen & sakura life",
         image: "sticker-room06.png",
         url: "https://utalam.github.io/sticker-room06/sticker-room06.html",
-        featured: true
+        flagship: true
       },
       {
         id: "05",
         tag: "ROOM 05 · COLLECTOR · 32 ASSETS",
         title: "Private Collector’s Loft Garage",
-        description: "Our largest diorama with classic cars, a vintage scooter, and a brick loft lounge.",
+        description: "Our largest diorama with classic cars, a vintage scooter, and a warm brick loft lounge.",
         subtitle: "Classic cars, scooter & brick loft lounge",
         image: "sticker-room05.png",
         url: "https://utalam.github.io/sticker-room05/sticker-room05.html",
-        secondary: true
+        flagship: true
       },
       {
         id: "01",
@@ -1210,14 +1239,16 @@
 
     function renderRooms() {
       const spotlightMount = document.getElementById("spotlightMount");
-      const secondaryMount = document.getElementById("secondaryMount");
+      const flagshipLabel = document.getElementById("flagshipLabel");
+      const flagshipMount = document.getElementById("flagshipMount");
       const classicLabel = document.getElementById("classicLabel");
       const bentoMount = document.getElementById("bentoMount");
       const countLabel = document.getElementById("roomCountLabel");
 
       const featuredRoom = ROOMS.find((r) => r.featured) || ROOMS[0];
-      const secondaryRoom = ROOMS.find((r) => r.secondary && r !== featuredRoom) || null;
-      const gridRooms = ROOMS.filter((r) => r !== featuredRoom && r !== secondaryRoom);
+      const flagshipRooms = ROOMS.filter((r) => (r.flagship || r.secondary) && r !== featuredRoom);
+      const flagshipSet = new Set(flagshipRooms);
+      const gridRooms = ROOMS.filter((r) => r !== featuredRoom && !flagshipSet.has(r));
 
       // Tier 1: Primary Hero
       spotlightMount.innerHTML = `
@@ -1252,39 +1283,38 @@
         </a>
       `;
 
-      // Tier 2: Secondary Alternating Flagship Banner (Image Left / Text Right)
-      if (secondaryRoom) {
-        secondaryMount.innerHTML = `
+      // Tier 2: 2-Column Flagship Collector Dioramas
+      flagshipLabel.hidden = flagshipRooms.length === 0;
+      flagshipMount.innerHTML = flagshipRooms
+        .map((room) => `
           <a
-            class="secondary-card"
-            href="${escapeHtml(secondaryRoom.url)}"
+            class="flagship-card"
+            href="${escapeHtml(room.url)}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Play ${escapeHtml(secondaryRoom.title)}"
+            aria-label="Play ${escapeHtml(room.title)}"
           >
-            <div class="secondary-visual">
+            <div class="flagship-visual">
               <img
-                class="secondary-img"
-                src="${escapeHtml(roomImageSrc(secondaryRoom.image))}"
-                alt="${escapeHtml(secondaryRoom.title)} 3D isometric diorama"
+                class="flagship-img"
+                src="${escapeHtml(roomImageSrc(room.image))}"
+                alt="${escapeHtml(room.title)} 3D isometric diorama"
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <div class="secondary-copy">
-              <span class="room-tag">${escapeHtml(secondaryRoom.tag)}</span>
-              <h2 class="secondary-title">${escapeHtml(secondaryRoom.title)}</h2>
-              <p class="secondary-desc">${escapeHtml(secondaryRoom.description)}</p>
+            <div class="flagship-copy">
+              <span class="room-tag">${escapeHtml(room.tag)}</span>
+              <h2 class="flagship-title">${escapeHtml(room.title)}</h2>
+              <p class="flagship-desc">${escapeHtml(room.description)}</p>
               <span class="btn-amber btn-amber--compact">
                 ${PLAY_ICON}
                 <span>Play</span>
               </span>
             </div>
           </a>
-        `;
-      } else {
-        secondaryMount.innerHTML = "";
-      }
+        `)
+        .join("");
 
       // Section label above Classic 2x2 Grid
       classicLabel.hidden = gridRooms.length === 0;
